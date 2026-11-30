@@ -156,14 +156,14 @@ function DesktopDropdown({
                     key={child.href}
                     href={child.href}
                     onClick={() => { setHovering(false); setFocused(false); }}
-                    className={`block px-4 py-3 group/item transition-colors ${
+                    className={`block px-4 py-3 border-l-2 group/item transition-all duration-150 ${
                       childActive
-                        ? "bg-gold-500/[0.08]"
-                        : "hover:bg-white/[0.03]"
+                        ? "bg-gold-500/10 border-gold-500"
+                        : "border-transparent hover:bg-gold-500/[0.07] hover:border-gold-500/50"
                     }`}
                   >
                     <span
-                      className={`block text-sm font-medium transition-colors ${
+                      className={`block text-sm font-medium transition-colors duration-150 ${
                         childActive
                           ? "text-gold-500"
                           : "text-white group-hover/item:text-gold-500"
@@ -171,7 +171,7 @@ function DesktopDropdown({
                     >
                       {child.label}
                     </span>
-                    <span className="block text-xs text-slate-500 mt-0.5 leading-snug">
+                    <span className="block text-xs text-slate-500 mt-0.5 leading-snug transition-colors duration-150 group-hover/item:text-slate-400">
                       {child.desc}
                     </span>
                   </Link>
