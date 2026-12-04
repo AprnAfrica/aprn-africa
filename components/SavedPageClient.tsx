@@ -15,21 +15,23 @@ interface SavedItem {
 function getItemHref(item_type: string, item_slug: string | null): string {
   if (!item_slug) return "/research";
   if (item_type === "researchReport") return `/research/${item_slug}`;
-  if (item_type === "editorialInsight") return `/insights/${item_slug}`;
-  return `/research/${item_slug}`;
+  return `/insights/${item_slug}`;
 }
 
 function getItemTypeLabel(item_type: string): string {
   if (item_type === "researchReport") return "Research";
   if (item_type === "editorialInsight") return "Editorial";
   if (item_type === "intelligenceUpdate") return "Intelligence";
+  if (item_type === "publication") return "Publication";
   return item_type;
 }
 
 function getItemTypeColor(item_type: string): string {
   if (item_type === "researchReport") return "text-gold-500";
   if (item_type === "editorialInsight") return "text-blue-400";
-  return "text-emerald-400";
+  if (item_type === "intelligenceUpdate") return "text-emerald-400";
+  if (item_type === "publication") return "text-purple-400";
+  return "text-slate-400";
 }
 
 function formatDate(iso: string): string {
@@ -38,7 +40,7 @@ function formatDate(iso: string): string {
   });
 }
 
-const FILTERS = ["All", "Research", "Editorial", "Intelligence"] as const;
+const FILTERS = ["All", "Research", "Editorial", "Intelligence", "Publication"] as const;
 type Filter = (typeof FILTERS)[number];
 
 function matchesFilter(item: SavedItem, filter: Filter): boolean {
@@ -46,6 +48,7 @@ function matchesFilter(item: SavedItem, filter: Filter): boolean {
   if (filter === "Research") return item.item_type === "researchReport";
   if (filter === "Editorial") return item.item_type === "editorialInsight";
   if (filter === "Intelligence") return item.item_type === "intelligenceUpdate";
+  if (filter === "Publication") return item.item_type === "publication";
   return true;
 }
 
