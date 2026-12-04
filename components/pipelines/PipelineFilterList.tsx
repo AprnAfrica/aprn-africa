@@ -43,7 +43,7 @@ export default function PipelineFilterList({ pipelines, countrySlug, totalCount 
     [pipelines, selectedStatuses, selectedFuels, operatorSearch],
   );
 
-  useEffect(() => { setPage(0); }, [selectedStatuses, selectedFuels, operatorSearch]);
+  useEffect(() => { const id = requestAnimationFrame(() => setPage(0)); return () => cancelAnimationFrame(id) }, [selectedStatuses, selectedFuels, operatorSearch]);
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   const paginated = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);

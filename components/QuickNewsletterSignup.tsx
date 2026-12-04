@@ -43,7 +43,7 @@ export default function QuickNewsletterSignup() {
       {success ? (
         <p className="text-sm text-gold-500 font-semibold">
           <i className="fa-solid fa-check mr-2" />
-          You're subscribed to APRN Intelligence Briefing.
+          You&apos;re subscribed to APRN Intelligence Briefing.
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">

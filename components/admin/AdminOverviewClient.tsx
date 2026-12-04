@@ -69,7 +69,7 @@ export default function AdminOverviewClient({
   recentUsers,
 }: Props) {
   const [mounted, setMounted] = useState(false)
-  useEffect(() => { setMounted(true) }, [])
+  useEffect(() => { const id = requestAnimationFrame(() => setMounted(true)); return () => cancelAnimationFrame(id) }, [])
 
   const stats = [
     { label: "Total Members", value: totalMembers, icon: "fa-users",     accent: "#D4A017" },
