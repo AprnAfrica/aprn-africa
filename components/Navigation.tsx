@@ -49,6 +49,8 @@ const navItems: NavItem[] = [
     label: "Training",
     children: [
       { href: "/training", label: "Programmes", desc: "EITEP-partnered training and certifications" },
+      { href: "/programs", label: "Initiatives", desc: "Strategic programs and institutional mandate" },
+      { href: "/certification", label: "Certification", desc: "Professional credentials and pathways" },
       { href: "/talent", label: "Pipeline Talent", desc: "Apply for the Pipeline Talent Initiative" },
     ],
   },
